@@ -1,0 +1,50 @@
+/* Login animation, scroll bubbles, profile. Uses the same colour variables as styles.css. */
+.success { color: #15803d; font-weight: 500; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 700; flex-shrink: 0; }
+.nav-profile { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.profile-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.profile-head h1 { margin: 0; }
+.profile-head p { margin: 0 0 8px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.auth-form .btn { align-self: flex-start; }
+.input:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* ---- login page: friends on the left, form on the right ---- */
+.login-layout { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+.login-layout .auth { width: 100%; margin: 24px auto; }
+.mascots { display: none; width: 100%; max-width: 520px; height: auto; color: var(--head); overflow: visible; }
+@media (min-width: 900px) {
+  .login-layout { grid-template-columns: 1.1fr 1fr; }
+  .login-layout .auth { margin: 24px 0; }
+  .mascots { display: block; justify-self: center; }
+}
+.mascots .shut, .mascots .frown { display: none; }
+.mascots .pupil { transition: transform 0.12s ease-out; }
+.mascots .ball { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; animation-delay: var(--d, 0s); }
+.mascots .char { animation: bob 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mascots.mode-password .ball { display: none; }
+.mascots.mode-password .shut { display: block; }
+.mascots.mode-error { animation: shake 0.5s; }
+.mascots.mode-error .smile { display: none; }
+.mascots.mode-error .frown { display: block; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+
+/* ---- bubbles that float up while you scroll ---- */
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+.bubble-pos { position: absolute; top: 0; will-change: transform; }
+.bubble { pointer-events: auto; width: 100%; height: 100%; padding: 0; border-radius: 50%; cursor: pointer; border: 1px solid rgba(194, 65, 12, 0.35); background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), rgba(251, 146, 60, 0.35) 48%, rgba(194, 65, 12, 0.22)); box-shadow: inset -4px -6px 10px rgba(194, 65, 12, 0.12); opacity: 0.8; animation: drift 5s ease-in-out infinite alternate; transition: opacity 0.2s; }
+.bubble:hover, .bubble:focus-visible { opacity: 1; animation-play-state: paused; }
+.bubble:active { animation: pop 0.35s ease-out forwards; }
+@keyframes drift { from { transform: translate(-7px, 4px); } to { transform: translate(7px, -6px); } }
+@keyframes pop { to { transform: scale(1.7); opacity: 0; } }
+.bubble-msg { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; background: var(--card); color: var(--head); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); font-weight: 700; animation: rise 0.25s ease-out; }
+.bubble-msg .btn { min-height: 40px; padding: 0 16px; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (max-width: 700px) { .bubble-pos:nth-child(n + 4) { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mascots .ball, .mascots .char, .bubble, .bubble-msg { animation: none; }
+  .mascots.mode-error { animation: none; }
+}
