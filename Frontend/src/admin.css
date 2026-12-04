@@ -1,0 +1,31 @@
+/* Admin dashboard extras: uses the same colour variables as styles.css, so dark mode just works */
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.panel-head h2 { margin: 0; }
+.inline { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 500; }
+.input.compact { min-height: 40px; width: auto; }
+.tile small { color: var(--muted); }
+.callout { border-left: 4px solid var(--accent); }
+.callout p { margin: 4px 0; }
+.trend { width: 100%; height: auto; display: block; }
+.dual { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.dual .bar-track { display: block; height: 8px; }
+.dual .bar-track.alt .bar-fill { background: var(--field-border); }
+.search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.search-grid label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; color: var(--head); }
+.result-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.tag { padding: 2px 10px; border: 1px solid var(--line); border-radius: 12px; font-size: 0.85rem; color: var(--head); }
+.chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.bell { position: relative; }
+.bell .icon-btn { position: relative; }
+.bell-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--danger); color: #fff; font: 700 12px/20px "DM Sans", sans-serif; text-align: center; }
+.dropdown { position: absolute; right: 0; top: 52px; width: min(360px, 92vw); max-height: 70vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); z-index: 50; }
+.dropdown-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); }
+.link-btn { background: none; border: 0; padding: 8px 0; color: var(--accent); font: 500 14px "DM Sans", sans-serif; cursor: pointer; }
+.link-btn:disabled { color: var(--muted); cursor: default; }
+.pad { padding: 16px; margin: 0; }
+.notif { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); font: 14px "DM Sans", sans-serif; cursor: pointer; }
+.notif b { color: var(--head); }
+.notif small { color: var(--muted); }
+.notif:hover, .notif:focus-visible { background: var(--bg); }
+.notif.unread { border-left: 4px solid var(--accent); padding-left: 12px; }

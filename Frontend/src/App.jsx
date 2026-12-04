@@ -9,10 +9,15 @@ import SavedEvents from "./pages/SavedEvents.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
+import Profile from "./pages/Profile.jsx";
 import Community from "./pages/Community.jsx";
+import ScrollBubbles from "./components/ScrollBubbles.jsx";
 import ChatWidget from "./components/ChatWidget.jsx";
 import { AuthProvider, useAuth } from "./AuthContext.jsx";
 import { api } from "./api.js";
+import "./extras.css";
 
 function Shell() {
   const { user, saved, registered, toggleSave, toggleRegister } = useAuth();
@@ -77,8 +82,11 @@ function Shell() {
           <Route path="/event/:id" element={<EventDetails {...shared} />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot" element={<ForgotPassword />} />
+          <Route path="/reset" element={<ResetPassword />} />
+          <Route path="/profile" element={<RequireAuth><Profile events={events} /></RequireAuth>} />
           <Route path="/saved" element={<RequireAuth><SavedEvents {...shared} /></RequireAuth>} />
-                    <Route path="/community" element={<Community events={events} />} />
+          <Route path="/community" element={<Community events={events} />} />
           <Route
             path="/admin"
             element={
@@ -96,7 +104,8 @@ function Shell() {
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>
-            <ChatWidget />
+      <ScrollBubbles events={events} />
+      <ChatWidget />
       <footer className="footer"> Join a club.It looks good linkedin :D </footer>
     </>
   );

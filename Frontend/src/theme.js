@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 
 const KEY = "eca_theme";
 
-// Light or dark: the saved choice first, otherwise the computer's own setting.
+// The site opens in light mode. It only goes dark if the person chose dark with the button.
 export const getInitialTheme = () => {
   try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "dark" || saved === "light") return saved;
-  } catch { /* storage not available */ }
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return localStorage.getItem(KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light"; // storage not available
+  }
 };
 
 export const applyTheme = (theme) => {

@@ -1,12 +1,6 @@
 import { CATEGORIES } from "../data.js";
 
-const WHEN = [
-  ["any", "Any date"],
-  ["today", "Today"],
-  ["week", "This week"],
-];
-
-export default function SearchFilter({ query, onQuery, category, onCategory, when, onWhen }) {
+export default function SearchFilter({ query, onQuery, category, onCategory }) {
   return (
     <section className="filters">
       <label htmlFor="search" className="sr-only">Search events</label>
@@ -27,20 +21,6 @@ export default function SearchFilter({ query, onQuery, category, onCategory, whe
             onClick={() => onCategory(c)}
           >
             {c}
-          </button>
-        ))}
-      </div>
-
-      <div className="chips" role="group" aria-label="When">
-        <span className="chips-label">When</span>
-        {WHEN.map(([value, label]) => (
-          <button
-            key={value}
-            aria-pressed={value === when}
-            className={"chip" + (value === when ? " active" : "")}
-            onClick={() => onWhen(value)}
-          >
-            {label}
           </button>
         ))}
       </div>

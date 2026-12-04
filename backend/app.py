@@ -1,10 +1,10 @@
-
 import os
 import re
 import secrets
 import uuid
 from datetime import datetime
 from functools import wraps
+from chat import chat_allowed, get_reply
 
 from flask import Flask, abort, g, jsonify, request, send_from_directory
 from flask_cors import CORS
@@ -15,7 +15,8 @@ from werkzeug.utils import secure_filename
 from database import db, init_db
 from models import Event, EventUpdate, Post, Registration, SavedEvent, User
 from chat import get_reply
-
+from admin_api import notify_event, register_admin_api
+from account_api import register_account_api
 
 app = Flask(__name__)
 CORS(app)
@@ -270,6 +271,10 @@ def forbidden(_):
     return jsonify({"error": "You can only manage your own events"}), 403
 
 
+register_admin_api(app, login_required, current_user)
+register_account_api(app, login_required, load_secret())
+
+
 @app.errorhandler(404)
 def not_found(_):
     return jsonify({"error": "Not found"}), 404
@@ -477,6 +482,7 @@ def post_update(event_id):
         return jsonify({"error": "Message is required"}), 400
 
     event.updates.append(EventUpdate(message=message))
+    notify_event(event, g.user.id, f"Update: {event.title}", message, "registered", commit=False)
     db.session.commit()
 
     return jsonify(event.to_dict()), 201
@@ -778,17 +784,17 @@ def delete_post(post_id):
 
 @app.post("/api/chat")
 def chat():
-
     data = request.get_json(silent=True) or {}
-
-    return jsonify({
-        "reply": get_reply(
-            str(data.get("message", ""))[:300]
-        )
-    })
-
-
+    message = str(data.get("message", "")).strip()[:300]
+    if not message:
+        return jsonify({"reply": "Please type a question.", "mode": "basic"})
+    if not chat_allowed(request.remote_addr):
+        return jsonify({"error": "You are sending messages very fast. Please wait a moment."}), 429
+    reply, mode = get_reply(message, data.get("history"), current_user())
+    return jsonify({"reply": reply, "mode": mode})
 # ---------- run application ----------
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
+
+

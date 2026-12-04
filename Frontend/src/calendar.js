@@ -1,13 +1,14 @@
-// Builds a calendar file (.ics) that phones and computers can add to their calendar.
 const pad = (n) => String(n).padStart(2, "0");
 const dateOnly = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
 const dateTime = (d) => `${dateOnly(d)}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 
-// commas, semicolons and new lines must be escaped inside a calendar file
 const escapeText = (text) =>
-  String(text || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  String(text || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
 
-// long lines are split, as the calendar format requires
 const fold = (line) => {
   const chars = Array.from(line);
   const parts = [];
@@ -15,7 +16,6 @@ const fold = (line) => {
   return parts.join("\r\n ");
 };
 
-// "9:00 AM" -> { h: 9, min: 0 }. Returns null if the time cannot be read.
 function parseTime(text) {
   const m = /^\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*$/i.exec(text || "");
   if (!m) return null;
@@ -24,9 +24,23 @@ function parseTime(text) {
   return { h: (hour % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0), min: Number(m[2] || 0) };
 }
 
-export function buildIcs(event) {
+function eventRange(event) {
   const [y, mo, d] = event.date.split("-").map(Number);
   const time = parseTime(event.time);
+  if (time) {
+    const start = new Date(y, mo - 1, d, time.h, time.min);
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    return { allDay: false, start, end };
+  }
+  return {
+    allDay: true,
+    start: new Date(y, mo - 1, d),
+    end: new Date(y, mo - 1, d + 1),
+  };
+}
+
+export function buildIcs(event) {
+  const { allDay, start, end } = eventRange(event);
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
   const lines = [
@@ -39,13 +53,10 @@ export function buildIcs(event) {
     `DTSTAMP:${stamp}`,
   ];
 
-  if (time) {
-    const start = new Date(y, mo - 1, d, time.h, time.min);
-    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000); // assume 2 hours
-    lines.push(`DTSTART:${dateTime(start)}`, `DTEND:${dateTime(end)}`);
+  if (allDay) {
+    lines.push(`DTSTART;VALUE=DATE:${dateOnly(start)}`, `DTEND;VALUE=DATE:${dateOnly(end)}`);
   } else {
-    // no readable time: make it an all-day event
-    lines.push(`DTSTART;VALUE=DATE:${dateOnly(new Date(y, mo - 1, d))}`, `DTEND;VALUE=DATE:${dateOnly(new Date(y, mo - 1, d + 1))}`);
+    lines.push(`DTSTART:${dateTime(start)}`, `DTEND:${dateTime(end)}`);
   }
 
   lines.push(
@@ -68,4 +79,17 @@ export function downloadIcs(event) {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+export function googleCalendarUrl(event) {
+  const { allDay, start, end } = eventRange(event);
+  const fmt = allDay ? dateOnly : dateTime;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: event.title || "",
+    dates: `${fmt(start)}/${fmt(end)}`,
+    details: event.description || "",
+    location: event.venue || "",
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }

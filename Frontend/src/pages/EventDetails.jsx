@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { daysUntil, formatDate, startsIn } from "../data.js";
-import { downloadIcs } from "../calendar.js";
+import { googleCalendarUrl } from "../calendar.js";
 import EventImage from "../components/EventImage.jsx";
 import Confetti from "../components/Confetti.jsx";
 import Discussion from "../components/Discussion.jsx";
@@ -131,8 +131,15 @@ export default function EventDetails({ events, loading, error, saved, registered
           <button className="btn btn-outline" onClick={copyLink}>Copy link</button>
         </div>
 
-        <button className="btn btn-outline" onClick={() => downloadIcs(event)}>Add to calendar</button>
-        <small className="muted">Downloads a calendar file for your phone or computer.</small>
+        <a
+          className="btn btn-outline"
+          href={googleCalendarUrl(event)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to calendar
+        </a>
+        <small className="muted">Opens Google Calendar in a new tab.</small>
       </aside>
     </div>
   );

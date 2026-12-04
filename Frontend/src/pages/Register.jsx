@@ -53,8 +53,9 @@ export default function Register() {
             <label>Club name
               <input className="input" required value={form.club} onChange={set("club")} />
             </label>
-            <label>Club admin code (ask your university)
+            <label>Club admin code
               <input className="input" required value={form.club_code} onChange={set("club_code")} />
+              <small className="muted">A secret code that lets you create an admin account, so students cannot make themselves admins. It is set by whoever runs this site (CLUB_ADMIN_CODE in Backend/app.py).</small>
             </label>
           </>
         )}

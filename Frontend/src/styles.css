@@ -59,7 +59,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
 .brand { font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--head); }
 .brand span { color: var(--accent); }
 .nav-links { display: flex; gap: 24px; }
-.nav-links a { text-decoration: none; font-weight: 500; padding: 10px 0; }
+.nav-links a { text-decoration: underline; font-weight: 500; padding: 10px 0; } 
+
 .nav-links a.active { color: var(--accent); font-weight: 700; }
 .nav-user { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .nav-user span { font-weight: 500; color: var(--head); }
@@ -206,3 +207,40 @@ textarea.input { padding: 12px; }
 .chat-quick button { min-height: 36px; padding: 0 12px; border: 1px solid var(--field-border); border-radius: 18px; background: var(--card); color: var(--head); font: 500 13px "DM Sans", sans-serif; cursor: pointer; }
 .chat-form { display: flex; gap: 8px; padding: 12px; }
 .chat-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--field-border); border-radius: 8px; background: var(--card); color: var(--text); font: 15px "DM Sans", sans-serif; }
+
+/* category and filter buttons turn orange when you point at them */
+.chip:not(:disabled):hover,
+.chip:not(:disabled):focus-visible {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+/* ===== top of the page: matches the old design (works in light and dark mode) ===== */
+:root:not([data-theme="dark"]) {
+  --bg: #f6f5fb;
+  --head: #1c1b3d;
+  --navy: #1c1b3d;
+  --btn: #1c1b3d;
+  --accent: #c42100;
+  --nav: #ffffff;
+}
+.container { max-width: 1420px; padding: 0 54px; }
+@media (max-width: 700px) { .container { padding: 0 20px; } }
+
+.navbar { background: var(--nav); border-bottom: 1px solid var(--line); }
+:root:not([data-theme="dark"]) .navbar { border-bottom-color: #ebeaef; }
+.nav-inner { min-height: 0; padding-top: 17px; padding-bottom: 17px; }
+.brand { font-size: 1.5rem; font-weight: 700; }
+.nav-links { gap: 32px; }
+.nav-links a, .nav-links a.active { color: var(--head); font-size: 1rem; font-weight: 500; text-decoration: underline; }
+.nav-links a:hover { color: var(--accent); }
+.nav-user { gap: 14px; }
+.nav-user .btn { min-height: 49px; padding: 0 24px; border-radius: 8px; font-size: 15px; }
+.nav-user .btn-outline { background: var(--nav); color: var(--head); border: 1px solid var(--head); }
+.nav-user .btn-accent { background: var(--accent); color: var(--accent-fg); }
+
+.hero { padding: 16px 0 8px; }
+.hero h1 { font-size: 3rem; margin-bottom: 4px; }
+.hero p { font-size: 1.175rem; }
+:root:not([data-theme="dark"]) .hero p { color: #53565d; }

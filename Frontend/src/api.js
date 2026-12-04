@@ -40,13 +40,29 @@ export const api = {
   postUpdate: (id, message) => request(`/events/${id}/updates`, send("POST", { message })),
   getRegistrations: (id) => request(`/events/${id}/registrations`),
 
+    // password reset and profile
+  forgotPassword: (email) => request("/auth/forgot", send("POST", { email })),
+  resetPassword: (token, password) => request("/auth/reset", send("POST", { token, password })),
+  updateProfile: (data) => request("/auth/profile", send("PATCH", data)),
+  changePassword: (current_password, new_password) => request("/auth/password", send("POST", { current_password, new_password })),
+    // admin analytics, advanced search and notifications
+  getAdminAnalytics: (days = 14) => request(`/admin/analytics?days=${days}`),
+  searchEvents: (params) => {
+    const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== "" && v != null));
+    return request(`/events/search?${new URLSearchParams(clean)}`);
+  },
+  getNotifications: () => request("/notifications"),
+  markNotificationsRead: (ids = []) => request("/notifications/read", send("POST", { ids })),
+  sendNotification: (data) => request("/admin/notifications", send("POST", data)),
+  getSentNotifications: () => request("/admin/notifications"),
+
   // registering for and saving events
     // comments, community posts and the assistant
   getComments: (eventId) => request(`/events/${eventId}/comments`),
   getCommunity: (kind = "") => request(`/community?kind=${encodeURIComponent(kind)}`),
   createPost: (post) => request("/posts", send("POST", post)),
   deletePost: (id) => request(`/posts/${id}`, send("DELETE")),
-  sendChat: (message) => request("/chat", send("POST", { message })),
+  sendChat: (message, history = []) => request("/chat", send("POST", { message, history })),
   
   registerForEvent: (id) => request(`/events/${id}/register`, send("POST")),
   cancelRegistration: (id) => request(`/events/${id}/register`, send("DELETE")),

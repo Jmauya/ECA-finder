@@ -2,16 +2,25 @@ import { useState } from "react";
 import { CATEGORIES } from "../data.js";
 import { useAuth } from "../AuthContext.jsx";
 import { api } from "../api.js";
-import Analytics from "../components/Analytics.jsx";
+import AdminAnalytics from "../components/AdminAnalytics.jsx";
+import AdvancedSearch from "../components/AdvancedSearch.jsx";
+import NotificationCenter from "../components/NotificationCenter.jsx";
+import "../admin.css";
 
 const empty = { title: "", category: "Tech", date: "", time: "", venue: "", description: "" };
+const TABS = [
+  ["events", "Events"],
+  ["analytics", "Analytics"],
+  ["search", "Find events"],
+  ["notifications", "Notifications"],
+];
 const thumb = { width: 48, height: 48, borderRadius: 8, objectFit: "cover", flexShrink: 0 };
 
 export default function AdminDashboard({ events, addEvent, deleteEvent, postUpdate, changeImage }) {
   const { user } = useAuth();
   const mine = events.filter((e) => e.created_by === user.id); // only this admin's own events
 
-  const [tab, setTab] = useState("events"); // events | analytics
+  const [tab, setTab] = useState("events"); // events | analytics | search | notifications
   const [form, setForm] = useState(empty);
   const [imageFile, setImageFile] = useState(null);
   const [fileKey, setFileKey] = useState(0); // changing the key clears the file input
@@ -72,16 +81,24 @@ export default function AdminDashboard({ events, addEvent, deleteEvent, postUpda
       <p>Logged in as <b>{user.name}</b>. New events are posted for <b>{user.club}</b>.</p>
 
       <div className="chips tabs" role="group" aria-label="Dashboard">
-        <button aria-pressed={tab === "events"} className={"chip" + (tab === "events" ? " active" : "")} onClick={() => setTab("events")}>
-          Events
-        </button>
-        <button aria-pressed={tab === "analytics"} className={"chip" + (tab === "analytics" ? " active" : "")} onClick={() => setTab("analytics")}>
-          Analytics
-        </button>
+        {TABS.map(([id, label]) => (
+          <button
+            key={id}
+            aria-pressed={tab === id}
+            className={"chip" + (tab === id ? " active" : "")}
+            onClick={() => setTab(id)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {tab === "analytics" ? (
-        <Analytics events={mine} />
+        <AdminAnalytics />
+      ) : tab === "search" ? (
+        <AdvancedSearch showMine />
+      ) : tab === "notifications" ? (
+        <NotificationCenter events={mine} />
       ) : (
         <>
           {status.text && <p role="status" className={status.type}>{status.text}</p>}

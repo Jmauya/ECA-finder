@@ -42,11 +42,23 @@ export function AuthProvider({ children }) {
     setSaved([]);
   };
 
-  const toggleRegister = async (id) => apply(registered.includes(id) ? await api.cancelRegistration(id) : await api.registerForEvent(id));
-  const toggleSave = async (id) => apply(saved.includes(id) ? await api.unsaveEvent(id) : await api.saveEvent(id));
+  // change the name shown in the navbar and on the profile page
+  const updateProfile = async (data) => {
+    const res = await api.updateProfile(data);
+    setUser(res.user);
+    return res.user;
+  };
+
+  const toggleRegister = async (id) =>
+    apply(registered.includes(id) ? await api.cancelRegistration(id) : await api.registerForEvent(id));
+
+  const toggleSave = async (id) =>
+    apply(saved.includes(id) ? await api.unsaveEvent(id) : await api.saveEvent(id));
 
   return (
-    <AuthContext.Provider value={{ user, ready, registered, saved, login, signup, logout, toggleRegister, toggleSave }}>
+    <AuthContext.Provider
+      value={{ user, ready, registered, saved, login, signup, logout, updateProfile, toggleRegister, toggleSave }}
+    >
       {children}
     </AuthContext.Provider>
   );

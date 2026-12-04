@@ -1,6 +1,8 @@
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import { useTheme } from "../theme.js";
+import NotificationBell from "./NotificationBell.jsx";
+import Avatar from "./Avatar.jsx";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -19,12 +21,13 @@ export default function Navbar() {
 
         <nav className="nav-links" aria-label="Main">
           <NavLink to="/" end>Events</NavLink>
-                    <NavLink to="/community">Community</NavLink>
-          {user && <NavLink to="/saved">My Events</NavLink>}
+          <NavLink to="/community">Community</NavLink>
+          <NavLink to="/saved">My Events</NavLink>
           {user && user.role === "club_admin" && <NavLink to="/admin">Club Admin</NavLink>}
         </nav>
 
         <div className="nav-user">
+          {user && <NotificationBell />}
           <button
             className="icon-btn"
             onClick={toggleTheme}
@@ -43,7 +46,10 @@ export default function Navbar() {
           </button>
           {user ? (
             <>
-              <span>Hi, {user.name.split(" ")[0]}</span>
+              <Link to="/profile" className="nav-profile" aria-label="Your profile">
+                <Avatar name={user.name} size={32} />
+                <span>Hi, {user.name.split(" ")[0]}</span>
+              </Link>
               <button className="btn btn-outline" onClick={handleLogout}>Log out</button>
             </>
           ) : (

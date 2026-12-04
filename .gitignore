@@ -1,0 +1,11 @@
+﻿node_modules/
+.venv/
+venv/
+__pycache__/
+instance/
+*.db
+*.sqlite3
+.env
+
+backend/instance/secret.key
+.venv-1/

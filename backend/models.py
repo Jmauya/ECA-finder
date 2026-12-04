@@ -1,4 +1,3 @@
-
 from datetime import datetime
 from database import db
 
@@ -56,6 +55,30 @@ class Event(db.Model):
             "registered_count": len(self.registrations),
             "saved_count": len(self.saved_by),
             "updates": [u.message for u in self.updates]
+        }
+
+
+class Notification(db.Model):
+    """One row per recipient. Rows sent together share a batch id."""
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    sender_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
+    event_id = db.Column(db.Integer, db.ForeignKey("event.id"), nullable=True)
+    batch = db.Column(db.String(32), index=True)
+    audience = db.Column(db.String(20), default="registered")
+    title = db.Column(db.String(120), nullable=False)
+    body = db.Column(db.Text, default="")
+    is_read = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "body": self.body,
+            "event_id": self.event_id,
+            "is_read": bool(self.is_read),
+            "created_at": self.created_at.isoformat() + "Z",
         }
 
 
